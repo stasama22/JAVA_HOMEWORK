@@ -1,6 +1,6 @@
 {
     "editor.fontSize": 14,
-    "workbench.colorTheme": "Default Dark+",
+    "workbench.colorTheme": "Dark+",
     "java.configuration.runtimes": [
         {
             "name": "JavaSE-11",

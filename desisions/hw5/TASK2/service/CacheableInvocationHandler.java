@@ -1,0 +1,41 @@
+package hw5.TASK2.service;
+
+import hw5.TASK2.annotation.Cacheable;
+
+import java.lang.reflect.InvocationHandler;
+import java.lang.reflect.Method;
+import java.util.HashMap;
+import java.util.Map;
+
+public class CacheableInvocationHandler implements InvocationHandler {
+    
+    private final Object target;
+    
+    private final Map<Method, Map<Object, Object>> cache = new HashMap<>();
+
+    public CacheableInvocationHandler(Object target) {
+        this.target = target;
+    }
+
+    @Override
+    public Object invoke(Object proxy, Method method, Object[] args) throws Throwable {
+        if (!method.isAnnotationPresent(Cacheable.class)) {
+            return method.invoke(target, args);
+        }
+
+        Object arg = args[0];
+
+        cache.putIfAbsent(method, new HashMap<>());
+        Map<Object, Object> methodCache = cache.get(method);
+
+        if (methodCache.containsKey(arg)) {
+            return methodCache.get(arg);
+        }
+
+        Object result = method.invoke(target, args);
+        
+        methodCache.put(arg, result);
+
+        return result;
+    }
+}
